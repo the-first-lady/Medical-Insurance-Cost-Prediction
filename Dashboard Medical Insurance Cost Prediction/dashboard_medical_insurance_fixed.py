@@ -163,9 +163,7 @@ if submitted:
                     unsafe_allow_html=True,
                 )
                 with st.expander("View model input"):
-                    st.dataframe(
-                        prediction_input, use_container_width=True, hide_index=True
-                    )
+                    st.json(prediction_input.iloc[0].to_dict())
             except Exception as exc:
                 st.error(
                     "Prediksi gagal. Periksa tipe data dan urutan preprocessing pada model training."
