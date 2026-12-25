@@ -23,9 +23,18 @@ st.markdown(
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv(
-        r"D:\Project_Python\Medical Insurance Cost Prediction\Data\Clean\clean_dataset.csv"
-    )
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+    DATA_PATH = BASE_DIR / "Data" / "Clean" / "clean_dataset.csv"
+
+    if not DATA_PATH.exists():
+        raise FileNotFoundError(
+            f"Dataset not found: {DATA_PATH}"
+        )
+
+    df = pd.read_csv(DATA_PATH)
+
+    return df
 
     required_columns = ["age", "sex", "bmi", "smoker", "region", "charges"]
 
